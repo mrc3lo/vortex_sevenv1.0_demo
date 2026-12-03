@@ -68,6 +68,15 @@ Durante la sesión se transformó el prototipo preliminar de *Vortex 7* en una p
   * Se implementó `OnDisable()` en `MovingPlatform` (`riders.Clear()`) y `DescentPortal` (`currentPortal = null`) para prevenir referencias huérfanas.
   * Se actualizaron llamadas deprecadas de `FindFirstObjectByType` a `FindAnyObjectByType` (eliminando advertencias CS0618 en Unity 6).
 
+### 2.6. Corrección de Plataformas Unidireccionales (`PlatformEffector2D` — 3 de Diciembre de 2026)
+* **Problema:** Al pasar por debajo de una plataforma y saltar, el personaje chocaba contra la parte inferior o quedaba atrapado sin poder salir (reportado por dos testers).
+* **Diagnóstico:** En `GameBootstrap.cs`, tanto las plataformas estáticas (`CreateBlock` para `Plat_*`) como las plataformas móviles (`CreateMovingPlatform`) usaban únicamente un `BoxCollider2D` sólido sin `PlatformEffector2D`, bloqueando el paso ascendente del jugador.
+* **Solución técnica:**
+  * En `GameBootstrap.cs`, se añadió el parámetro opcional `isOneWayPlatform = false` a `CreateBlock(...)` (activado como `true` en todas las plataformas `Plat_*` de las cámaras 1 a 7, manteniendo `Ground_*` y `Wall_*` sólidos) y se creó el método `ConfigurePlatformEffector(GameObject obj, BoxCollider2D col)`.
+  * `ConfigurePlatformEffector` habilita `col.usedByEffector = true`, agrega `PlatformEffector2D` con `useOneWay = true` y `surfaceArc = 180f`, aplicándose también en `CreateMovingPlatform(...)`.
+  * En `PlayerController2D.cs` (`CheckGrounded()`), se ignoran colisiones con colliders que tengan `usedByEffector` activo mientras el jugador asciende (`body.linearVelocity.y > 0.1f`), evitando falsos positivos de suelo al atravesar plataformas desde abajo.
+  * Cambios publicados en GitHub en el commit `ced0a6e` (`main`).
+
 ---
 
 ## 3. Estado Actual de la Base de Código
