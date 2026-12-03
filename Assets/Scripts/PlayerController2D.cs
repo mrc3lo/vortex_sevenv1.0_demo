@@ -207,6 +207,9 @@ public class PlayerController2D : MonoBehaviour
         {
             if (hit.collider != null && hit.collider != boxCollider && !hit.collider.isTrigger)
             {
+                if (hit.collider.usedByEffector && body != null && body.linearVelocity.y > 0.1f)
+                    continue;
+
                 if (hit.normal.y > 0.35f)
                 {
                     foundGround = true;

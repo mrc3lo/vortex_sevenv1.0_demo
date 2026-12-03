@@ -292,16 +292,16 @@ public class GameBootstrap : MonoBehaviour
             case 1:
                 // Chamber 1: Tutorial (1 button, 0 keys, 0 enemies, no time limit)
                 GameManager.Instance.SetupChamber(1, 1, 0, 0f);
-                CreateBlock("Plat_1", new Vector2(-3.5f, -1.50f), new Vector2(3.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_1", new Vector2(-3.5f, -1.50f), new Vector2(3.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-3.5f, -0.70f));
                 break;
 
             case 2:
                 // Chamber 2: (2 buttons, 1 key, 0 enemies, no time limit)
                 GameManager.Instance.SetupChamber(2, 2, 1, 0f);
-                CreateBlock("Plat_1", new Vector2(-4.0f, -1.0f), new Vector2(3.2f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_1", new Vector2(-4.0f, -1.0f), new Vector2(3.2f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-4.0f, -0.2f));
-                CreateBlock("Plat_2", new Vector2(2.5f, 0.8f), new Vector2(3.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_2", new Vector2(2.5f, 0.8f), new Vector2(3.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(3.5f, 1.6f));
                 CreateKey(new Vector2(1.5f, 1.6f));
                 break;
@@ -309,10 +309,10 @@ public class GameBootstrap : MonoBehaviour
             case 3:
                 // Chamber 3: (2 buttons, 1 key, 1 enemy, 1 moving platform)
                 GameManager.Instance.SetupChamber(3, 2, 1, 0f);
-                CreateBlock("Plat_1", new Vector2(-5.0f, -0.8f), new Vector2(3.0f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_1", new Vector2(-5.0f, -0.8f), new Vector2(3.0f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-5.0f, 0.0f));
                 CreateMovingPlatform(new Vector2(0f, 0.2f), 4.0f);
-                CreateBlock("Plat_2", new Vector2(5.0f, 1.2f), new Vector2(3.0f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_2", new Vector2(5.0f, 1.2f), new Vector2(3.0f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(5.0f, 2.0f));
                 CreateKey(new Vector2(0f, 1.2f));
                 CreateSentinel(new Vector2(4.5f, -1.8f), 5.0f);
@@ -321,12 +321,12 @@ public class GameBootstrap : MonoBehaviour
             case 4:
                 // Chamber 4: (3 buttons, 1 key, 2 enemies, 60s timer)
                 GameManager.Instance.SetupChamber(4, 3, 1, 60f);
-                CreateBlock("Plat_1", new Vector2(-5.0f, -0.8f), new Vector2(3.0f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_1", new Vector2(-5.0f, -0.8f), new Vector2(3.0f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-5.0f, 0.0f));
                 CreateMovingPlatform(new Vector2(0f, 0.4f), 4.0f);
-                CreateBlock("Plat_2", new Vector2(4.5f, 1.2f), new Vector2(3.2f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_2", new Vector2(4.5f, 1.2f), new Vector2(3.2f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(4.5f, 2.0f));
-                CreateBlock("Plat_3", new Vector2(-2.0f, 2.5f), new Vector2(2.8f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_3", new Vector2(-2.0f, 2.5f), new Vector2(2.8f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-2.0f, 3.3f));
                 CreateKey(new Vector2(-0.5f, 3.3f));
                 CreateSentinel(new Vector2(-4.0f, -2.0f), 4.0f);
@@ -340,7 +340,7 @@ public class GameBootstrap : MonoBehaviour
                 CreateButton(new Vector2(-6.0f, 0.4f));
                 CreateMovingPlatform(new Vector2(3.5f, 0.8f), 3.5f);
                 CreateButton(new Vector2(6.0f, 1.8f));
-                CreateBlock("Plat_Mid", new Vector2(0f, 2.2f), new Vector2(2.8f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_Mid", new Vector2(0f, 2.2f), new Vector2(2.8f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(0f, 3.0f));
                 CreateKey(new Vector2(-3.5f, 1.2f));
                 CreateKey(new Vector2(3.5f, 2.4f));
@@ -351,13 +351,13 @@ public class GameBootstrap : MonoBehaviour
             case 6:
                 // Chamber 6: (4 buttons, 2 keys, 3 enemies, 45s timer, low gravity)
                 GameManager.Instance.SetupChamber(6, 4, 2, 45f);
-                CreateBlock("Plat_1", new Vector2(-5.5f, -0.8f), new Vector2(2.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_1", new Vector2(-5.5f, -0.8f), new Vector2(2.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-5.5f, 0.0f));
-                CreateBlock("Plat_2", new Vector2(-1.5f, 0.6f), new Vector2(2.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_2", new Vector2(-1.5f, 0.6f), new Vector2(2.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-1.5f, 1.4f));
-                CreateBlock("Plat_3", new Vector2(2.5f, 1.8f), new Vector2(2.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_3", new Vector2(2.5f, 1.8f), new Vector2(2.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(2.5f, 2.6f));
-                CreateBlock("Plat_4", new Vector2(6.0f, 3.0f), new Vector2(2.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_4", new Vector2(6.0f, 3.0f), new Vector2(2.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(6.0f, 3.8f));
                 CreateKey(new Vector2(-1.5f, 2.0f));
                 CreateKey(new Vector2(4.5f, 3.8f));
@@ -373,9 +373,9 @@ public class GameBootstrap : MonoBehaviour
                 CreateButton(new Vector2(-6.5f, 0.5f));
                 CreateMovingPlatform(new Vector2(4.0f, 0.8f), 4.0f);
                 CreateButton(new Vector2(6.5f, 1.8f));
-                CreateBlock("Plat_Top1", new Vector2(-2.5f, 2.2f), new Vector2(2.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_Top1", new Vector2(-2.5f, 2.2f), new Vector2(2.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(-2.5f, 3.0f));
-                CreateBlock("Plat_Top2", new Vector2(2.5f, 2.2f), new Vector2(2.5f, 0.45f), staticPlatformSprite);
+                CreateBlock("Plat_Top2", new Vector2(2.5f, 2.2f), new Vector2(2.5f, 0.45f), staticPlatformSprite, true);
                 CreateButton(new Vector2(2.5f, 3.0f));
                 CreateKey(new Vector2(-4.0f, 1.0f));
                 CreateKey(new Vector2(0f, 3.2f));
@@ -396,7 +396,7 @@ public class GameBootstrap : MonoBehaviour
         }
     }
 
-    private GameObject CreateBlock(string name, Vector2 pos, Vector2 size, Sprite sprite)
+    private GameObject CreateBlock(string name, Vector2 pos, Vector2 size, Sprite sprite, bool isOneWayPlatform = false)
     {
         var block = new GameObject(name);
         block.transform.SetParent(currentChamberRoot.transform);
@@ -410,7 +410,19 @@ public class GameBootstrap : MonoBehaviour
         block.transform.localScale = new Vector3(sx, sy, 1f);
         var col = block.AddComponent<BoxCollider2D>();
         col.size = (sprite != null) ? (Vector2)sprite.bounds.size : Vector2.one;
+        if (isOneWayPlatform)
+        {
+            ConfigurePlatformEffector(block, col);
+        }
         return block;
+    }
+
+    private void ConfigurePlatformEffector(GameObject obj, BoxCollider2D col)
+    {
+        col.usedByEffector = true;
+        var effector = obj.AddComponent<PlatformEffector2D>();
+        effector.useOneWay = true;
+        effector.surfaceArc = 180f;
     }
 
     private void CreateMovingPlatform(Vector2 pos, float distance)
@@ -427,6 +439,7 @@ public class GameBootstrap : MonoBehaviour
         plat.transform.localScale = new Vector3(sx, sy, 1f);
         var col = plat.AddComponent<BoxCollider2D>();
         col.size = (movingPlatformSprite != null) ? (Vector2)movingPlatformSprite.bounds.size : Vector2.one;
+        ConfigurePlatformEffector(plat, col);
         var mp = plat.AddComponent<MovingPlatform>();
         SetPrivateField(mp, "moveDistance", distance);
     }
